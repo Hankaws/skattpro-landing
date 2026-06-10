@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forskuddskalkulator — SkattPro</title>
+  <meta name="description" content="Beregn forskuddsskatt automatisk." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { primary: { 50: "#eff6ff", 100: "#dbeafe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3B82F6", 600: "#2563eb", 700: "#1d4ed8" } },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff; --bg-secondary: #f8fafc; --bg-glass: rgba(255,255,255,0.7); --bg-glass-strong: rgba(255,255,255,0.82);
+      --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #64748b; --border: rgba(15,23,42,0.08);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06); --shadow: 0 8px 24px rgba(15,23,42,0.08); --shadow-lg: 0 18px 40px rgba(15,23,42,0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #020617; --bg-secondary: #0f172a; --bg-glass: rgba(15,23,42,0.55); --bg-glass-strong: rgba(15,23,42,0.72);
+      --text-primary: #f8fafc; --text-secondary: #e2e8f0; --text-muted: #94a3b8; --border: rgba(248,250,252,0.08);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25); --shadow: 0 8px 24px rgba(0,0,0,0.35); --shadow-lg: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    body { background: var(--bg); color: var(--text-primary); font-family: "Inter", system-ui, sans-serif; }
+    .glass { background: var(--bg-glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid var(--border); }
+    .glass-strong { background: var(--bg-glass-strong); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .glass-card { background: var(--bg-glass); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border: 1px solid var(--border); border-radius: 0.875rem; box-shadow: var(--shadow-sm); }
+    .input-glass { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 0.75rem; box-shadow: var(--shadow-sm); }
+  </style>
+</head>
+<body>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <a href="../index.html" class="inline-flex items-center gap-2 text-sm font-medium text-primary-500 hover:text-primary-600 mb-6">
+      <i class="fas fa-arrow-left text-xs"></i>
+      <span>Tilbake til SkattPro</span>
+    </a>
+
+    <section class="mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-wide text-primary-500 bg-primary-50 border border-primary-100 px-3 py-1 rounded-full mb-3">Forskuddskalkulator</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Beregn forskuddsskatt</h1>
+      <p class="text-base sm:text-lg" style="color:var(--text-secondary)">Beregn forskuddsskatt automatisk for bedrift og enkeltpersonforetak.</p>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card p-6">
+        <h2 class="font-bold text-lg mb-4">Kalkyler</h2>
+        <form id="advance-form" class="space-y-4">
+          <div>
+            <label for="adv-income" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Estimert inntekt (kr)</label>
+            <input id="adv-income" type="number" min="0" step="1000" required class="w-full px-3 py-2.5 input-glass text-sm" style="color:var(--text-primary)" />
+          </div>
+          <div>
+            <label for="adv-type" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Foretakstype</label>
+            <select id="adv-type" class="w-full px-3 py-2.5 input-glass text-sm" style="color:var(--text-primary)">
+              <option value="enk" selected>Enkeltpersonforetak</option>
+              <option value="as">AS</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2.5 rounded-xl transition-colors shadow-sm">Beregn forskudd</button>
+        </form>
+        <div id="advance-result" class="mt-4 hidden">
+          <div class="glass-strong rounded-xl p-4">
+            <div class="text-xs font-medium mb-1" style="color:var(--text-muted)">Forskuddsskatt</div>
+            <div id="advance-value" class="text-2xl font-extrabold" style="color:var(--text-primary)"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6">
+        <h2 class="font-bold text-lg mb-4">Viktige frister</h2>
+        <ul class="space-y-3 text-sm" style="color:var(--text-secondary)">
+          <li class="flex items-center justify-between"><span class="flex items-center gap-2"><i class="fas fa-calendar-day text-primary-500 text-xs"></i> Forskudd 1: 15. mars</span></li>
+          <li class="flex items-center justify-between"><span class="flex items-center gap-2"><i class="fas fa-calendar-day text-primary-500 text-xs"></i> Forskudd 2: 15. juni</span></li>
+          <li class="flex items-center justify-between"><span class="flex items-center gap-2"><i class="fas fa-calendar-day text-primary-500 text-xs"></i> Forskudd 3: 15. september</span></li>
+          <li class="flex items-center justify-between"><span class="flex items-center gap-2"><i class="fas fa-calendar-day text-primary-500 text-xs"></i> Forskudd 4: 15. desember</span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const fmt = (n) => Number(n).toLocaleString("nb-NO") + " kr";
+      document.getElementById("advance-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const income = parseFloat(document.getElementById("adv-income").value || "0");
+        const tax = Math.max(income * 0.11, 0);
+        document.getElementById("advance-value").textContent = fmt(Math.round(tax / 1000) * 1000);
+        document.getElementById("advance-result").classList.remove("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>

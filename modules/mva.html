@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MVA — SkattPro</title>
+  <meta name="description" content="MVA-beregning, rapportering og kontroll." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: { primary: { 50: "#eff6ff", 100: "#dbeafe", 300: "#93c5fd", 400: "#60a5fa", 500: "#3B82F6", 600: "#2563eb", 700: "#1d4ed8" } },
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff; --bg-secondary: #f8fafc; --bg-glass: rgba(255,255,255,0.7); --bg-glass-strong: rgba(255,255,255,0.82);
+      --text-primary: #0f172a; --text-secondary: #334155; --text-muted: #64748b; --border: rgba(15,23,42,0.08);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.06); --shadow: 0 8px 24px rgba(15,23,42,0.08); --shadow-lg: 0 18px 40px rgba(15,23,42,0.12);
+    }
+    [data-theme="dark"] {
+      --bg: #020617; --bg-secondary: #0f172a; --bg-glass: rgba(15,23,42,0.55); --bg-glass-strong: rgba(15,23,42,0.72);
+      --text-primary: #f8fafc; --text-secondary: #e2e8f0; --text-muted: #94a3b8; --border: rgba(248,250,252,0.08);
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.25); --shadow: 0 8px 24px rgba(0,0,0,0.35); --shadow-lg: 0 18px 40px rgba(0,0,0,0.45);
+    }
+    body { background: var(--bg); color: var(--text-primary); font-family: "Inter", system-ui, sans-serif; }
+    .glass { background: var(--bg-glass); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); border: 1px solid var(--border); }
+    .glass-strong { background: var(--bg-glass-strong); backdrop-filter: blur(22px) saturate(160%); -webkit-backdrop-filter: blur(22px) saturate(160%); border: 1px solid var(--border); box-shadow: var(--shadow); }
+    .glass-card { background: var(--bg-glass); backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%); border: 1px solid var(--border); border-radius: 0.875rem; box-shadow: var(--shadow-sm); }
+    .input-glass { background: var(--bg-glass); border: 1px solid var(--border); border-radius: 0.75rem; box-shadow: var(--shadow-sm); }
+  </style>
+</head>
+<body>
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <a href="../index.html" class="inline-flex items-center gap-2 text-sm font-medium text-primary-500 hover:text-primary-600 mb-6">
+      <i class="fas fa-arrow-left text-xs"></i>
+      <span>Tilbake til SkattPro</span>
+    </a>
+
+    <section class="mb-10">
+      <span class="inline-block text-xs font-bold uppercase tracking-wide text-primary-500 bg-primary-50 border border-primary-100 px-3 py-1 rounded-full mb-3">MVA</span>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">Merverdiavgift</h1>
+      <p class="text-base sm:text-lg" style="color:var(--text-secondary)">Hold styr på MVA-deklarasjon, kalkyle og frister.</p>
+    </section>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="glass-card p-6">
+        <h2 class="font-bold text-lg mb-4">Kalkyle</h2>
+        <form id="vat-calc" class="space-y-4">
+          <div>
+            <label for="vat-base" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Beløp ekskl. MVA (kr)</label>
+            <input id="vat-base" type="number" min="0" step="100" required class="w-full px-3 py-2.5 input-glass text-sm" style="color:var(--text-primary)" />
+          </div>
+          <div>
+            <label for="vat-rate" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">MVA-sats (%)</label>
+            <select id="vat-rate" class="w-full px-3 py-2.5 input-glass text-sm" style="color:var(--text-primary)">
+              <option value="0">0 %</option>
+              <option value="15" selected>15 %</option>
+              <option value="25">25 %</option>
+            </select>
+          </div>
+          <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2.5 rounded-xl transition-colors shadow-sm">Beregn</button>
+        </form>
+        <div id="vat-calc-result" class="mt-4 hidden">
+          <div class="glass-strong rounded-xl p-4 space-y-2">
+            <div class="flex justify-between text-sm">
+              <span style="color:var(--text-secondary)">MVA</span>
+              <span id="vat-calc-vat" class="font-bold" style="color:var(--text-primary)"></span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span style="color:var(--text-secondary)">Totalt inkl. MVA</span>
+              <span id="vat-calc-total" class="font-bold" style="color:var(--text-primary)"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card p-6">
+        <h2 class="font-bold text-lg mb-4">Veiledning</h2>
+        <ul class="space-y-3 text-sm" style="color:var(--text-secondary)">
+          <li class="flex items-start gap-2"><i class="fas fa-check text-primary-500 mt-1 text-xs"></i><span>Beregn MVA på kjøp og salg raskt.</span></li>
+          <li class="flex items-start gap-2"><i class="fas fa-check text-primary-500 mt-1 text-xs"></i><span>Få oversikt over periodens MVA.</span></li>
+          <li class="flex items-start gap-2"><i class="fas fa-check text-primary-500 mt-1 text-xs"></i><span>Unngå feil i innrapportering.</span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const fmt = (n) => Number(n).toLocaleString("nb-NO") + " kr";
+      document.getElementById("vat-calc").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const base = parseFloat(document.getElementById("vat-base").value || "0");
+        const rate = parseFloat(document.getElementById("vat-rate").value || "0");
+        const vat = base * (rate / 100);
+        document.getElementById("vat-calc-vat").textContent = fmt(vat);
+        document.getElementById("vat-calc-total").textContent = fmt(base + vat);
+        document.getElementById("vat-calc-result").classList.remove("hidden");
+      });
+    })();
+  </script>
+</body>
+</html>
