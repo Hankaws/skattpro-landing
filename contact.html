@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="no" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kontakt SkattPro — hjelp, sparring og support for norske bedrifter." />
+  <meta name="theme-color" content="#3B82F6" />
+  <title>Kontakt | SkattPro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: ["selector", "[data-theme='dark']"],
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "system-ui", "sans-serif"] },
+          colors: {
+            primary: {
+              50: "#eff6ff",
+              100: "#dbeafe",
+              200: "#bfdbfe",
+              300: "#93c5fd",
+              400: "#60a5fa",
+              500: "#3B82F6",
+              600: "#2563eb",
+              700: "#1d4ed8",
+              800: "#1e40af",
+              900: "#1e3a8a",
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      --primary: #3B82F6;
+      --primary-dark: #2563eb;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f8fafc;
+      --bg-glass: rgba(255, 255, 255, 0.65);
+      --bg-glass-strong: rgba(255, 255, 255, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.10);
+      --glass-blur: 20px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [data-theme="dark"] {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-glass: rgba(30, 41, 59, 0.65);
+      --bg-glass-strong: rgba(30, 41, 59, 0.85);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #64748b;
+      --border: rgba(255, 255, 255, 0.08);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+      --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      transition: var(--transition);
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    a { text-decoration: none; color: inherit; }
+    .glass {
+      background: var(--bg-glass);
+      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      border: 1px solid var(--border);
+    }
+    .glass-strong {
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border);
+    }
+    .glass-card {
+      background: var(--bg-glass);
+      backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .nav-link {
+      position: relative;
+      color: var(--text-secondary);
+      transition: color 0.25s;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+    }
+    .theme-toggle-track {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      position: relative;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    [data-theme="dark"] .theme-toggle-track {
+      background: #475569;
+    }
+    .theme-toggle-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease;
+    }
+    [data-theme="dark"] .theme-toggle-knob {
+      transform: translateX(20px);
+    }
+    .section-label {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+    .auth-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+    }
+    .auth-modal[aria-hidden="true"] { pointer-events: none; }
+    .auth-modal[aria-hidden="true"] .auth-modal-backdrop { opacity: 0; }
+    .auth-modal[aria-hidden="true"] .auth-modal-panel { transform: translateY(10px) scale(0.98); opacity: 0; }
+    .auth-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+    .auth-modal-panel {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(420px, 90vw);
+      transform: translate(-50%, -50%) translateY(0) scale(1);
+      border-radius: 1.25rem;
+      padding: 1.5rem;
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(26px) saturate(150%);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-lg);
+      opacity: 1;
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .auth-modal.open .auth-modal-backdrop { opacity: 1; }
+    .auth-modal.open .auth-modal-panel { transform: translate(-50%, -50%) translateY(0) scale(1); opacity: 1; }
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+    @media (max-width: 768px) {
+      .glass-card { border-radius: 1rem; }
+    }
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .info-icon {
+      color: var(--primary);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div id="sticky-cta" class="fixed bottom-6 right-6 z-50">
+    <a href="pricing.html" class="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-colors" aria-label="Start prøveperiode">
+      <i class="fas fa-rocket text-sm"></i> Start gratis
+    </a>
+  </div>
+
+  <button id="back-to-top" aria-label="Tilbake til toppen" class="fixed bottom-6 left-6 z-50 glass-strong w-11 h-11 rounded-full flex items-center justify-center shadow-lg cursor-pointer">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <header id="site-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300" style="background:transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-18">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="SkattPro hjem">
+          <div class="w-9 h-9 bg-primary-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md">S</div>
+          <span class="text-xl font-bold tracking-tight" style="color:var(--text-primary)">SkattPro</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Hovedmeny">
+          <a href="index.html" class="nav-link">Hjem</a>
+          <a href="about.html" class="nav-link">Om oss</a>
+          <a href="pricing.html" class="nav-link">Priser</a>
+          <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="contact.html" class="nav-link active">Kontakt</a>
+        </nav>
+        <div class="hidden md:flex items-center gap-3">
+          <button id="theme-toggle" aria-label="Bytt tema" class="flex items-center gap-2 px-1">
+            <div class="theme-toggle-track"><div class="theme-toggle-knob"></div></div>
+            <span class="text-xs font-medium" style="color:var(--text-secondary)">Tema</span>
+          </button>
+          <a href="pricing.html" class="bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">Kom i gang</a>
+          <button id="open-auth-signin" class="bg-white hover:bg-gray-50 text-slate-700 border border-gray-200 text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">Logg inn</button>
+        </div>
+        <button id="mobile-toggle" aria-label="Åpne meny" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg glass"><i class="fas fa-bars text-lg"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-menu" class="mobile-menu fixed inset-0 z-50 flex flex-col">
+    <div class="glass-strong h-full flex flex-col p-5 pt-4">
+      <div class="flex justify-between items-center mb-8">
+        <span class="text-lg font-bold" style="color:var(--text-primary)">Meny</span>
+        <button id="mobile-close" aria-label="Lukk meny" class="w-10 h-10 flex items-center justify-center rounded-lg glass"><i class="fas fa-xmark text-lg"></i></button>
+      </div>
+      <nav class="flex flex-col gap-1 text-lg font-medium">
+        <a href="index.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Hjem</a>
+        <a href="about.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Om oss</a>
+        <a href="pricing.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Priser</a>
+        <a href="faq.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">FAQ</a>
+        <a href="contact.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Kontakt</a>
+        <a href="pricing.html" class="mt-4 bg-primary-500 text-white text-center font-semibold py-3 rounded-xl">Start gratis</a>
+      </nav>
+    </div>
+  </div>
+
+  <div id="auth-modal" class="auth-modal" aria-hidden="true">
+    <div class="auth-modal-backdrop"></div>
+    <div class="auth-modal-panel">
+      <div class="flex items-center justify-between mb-6">
+        <h3 id="auth-modal-title" class="text-xl font-bold" style="color:var(--text-primary)">Logg inn</h3>
+        <button id="auth-modal-close" class="w-9 h-9 rounded-lg glass flex items-center justify-center" aria-label="Lukk"><i class="fas fa-xmark"></i></button>
+      </div>
+      <form id="auth-form" class="space-y-4" novalidate>
+        <div>
+          <label for="auth-email" class="block text-xs font-semibold mb-1.5" style="color:var(--text-secondary)">E-post</label>
+          <input id="auth-email" type="email" required class="w-full px-3.5 py-2.5 rounded-xl glass text-sm" style="color:var(--text-primary)" placeholder="din@epost.no" />
+        </div>
+        <div>
+          <label for="auth-password" class="block text-xs font-semibold mb-1.5" style="color:var(--text-secondary)">Passord</label>
+          <input id="auth-password" type="password" required class="w-full px-3.5 py-2.5 rounded-xl glass text-sm" style="color:var(--text-primary)" placeholder="••••••••" />
+        </div>
+        <p id="auth-error" class="text-sm text-red-500 hidden">Ugyldig e-post eller passord.</p>
+        <button type="submit" class="w-full bg-primary-500 hover:bg-primary-600 text-white font-semibold py-2.5 rounded-xl transition-colors shadow-sm">Fortsett</button>
+        <div class="relative my-1"><div class="absolute inset-0 flex items-center"><div class="w-full border-t" style="border-color:var(--border)"></div></div><div class="relative flex justify-center text-xs uppercase" style="color:var(--text-muted)"><span class="px-2" style="background:var(--bg-glass-strong)">eller</span></div></div>
+        <button type="button" id="google-signin" class="w-full bg-white hover:bg-gray-50 text-slate-700 border border-gray-200 font-semibold py-2.5 rounded-xl transition-colors shadow-sm flex items-center justify-center gap-2">
+          <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.3v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          <span>Fortsett med Google</span>
+        </button>
+      </form>
+      <div class="mt-5 text-center text-sm" style="color:var(--text-muted)">
+        <span id="auth-switch-text">Har du ikke konto?</span>
+        <button id="auth-switch-btn" class="font-semibold text-primary-600 ml-1 hover:underline">Opprett konto</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section id="contact" class="relative min-h-screen flex items-center overflow-hidden pt-16 pb-20">
+      <div class="absolute top-20 -left-40 w-[500px] h-[500px] bg-primary-400/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-10 -right-32 w-[400px] h-[400px] bg-blue-300/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="text-center max-w-3xl mx-auto mb-14 fade-up">
+          <span class="section-label">Kontakt</span>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--text-primary)">Her hjelper vi deg videre</h1>
+          <p class="mt-4 text-lg" style="color:var(--text-secondary)">Velg hvordan du vil snakke med oss — vi svarer raskt og prakkiskt.</p>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div class="glass-card p-7 fade-up">
+            <h3 class="font-bold mb-1" style="color:var(--text-primary)">Send oss en melding</h3>
+            <p class="text-sm mb-5" style="color:var(--text-secondary)">Vi svarer vanligvis innen 1 virkedag.</p>
+            <form id="contact-form" class="space-y-4" novalidate>
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <label for="contact-name" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Navn</label>
+                  <input type="text" id="contact-name" required class="w-full px-3 py-2 rounded-lg glass text-sm" style="color:var(--text-primary)" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">E-post</label>
+                  <input type="email" id="contact-email" required class="w-full px-3 py-2 rounded-lg glass text-sm" style="color:var(--text-primary)" />
+                </div>
+              </div>
+              <div>
+                <label for="contact-msg" class="block text-xs font-semibold mb-1" style="color:var(--text-secondary)">Melding</label>
+                <textarea id="contact-msg" rows="4" required class="w-full px-3 py-2 rounded-lg glass text-sm" style="color:var(--text-primary)"></textarea>
+              </div>
+              <button type="submit" class="bg-primary-500 hover:bg-primary-600 text-white font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-sm">Send melding</button>
+            </form>
+          </div>
+          <div class="glass-card p-7 fade-up flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold mb-4" style="color:var(--text-primary)">Kontaktinformasjon</h3>
+              <ul class="space-y-4 text-sm" style="color:var(--text-secondary)">
+                <li class="info-item">
+                  <span class="info-icon"><i class="fas fa-envelope"></i></span>
+                  <a href="mailto:post@skattpro.no" class="hover:text-primary-500">post@skattpro.no</a>
+                </li>
+                <li class="info-item">
+                  <span class="info-icon"><i class="fas fa-phone"></i></span>
+                  <a href="tel:+4700000000" class="hover:text-primary-500">+47 000 00 000</a>
+                </li>
+                <li class="info-item">
+                  <span class="info-icon"><i class="fas fa-map-marker-alt"></i></span>
+                  <span>Oslo, Norge</span>
+                </li>
+                <li class="info-item">
+                  <span class="info-icon"><i class="fas fa-clock"></i></span>
+                  <span>Hverdager 08–16</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-8">
+              <p class="text-xs font-semibold mb-2" style="color:var(--text-muted)">FØLG OSS</p>
+              <div class="flex gap-3">
+                <a href="https://www.linkedin.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="LinkedIn" target="_blank" rel="noreferrer noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Twitter" target="_blank" rel="noreferrer noopener"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Instagram" target="_blank" rel="noreferrer noopener"><i class="fab fa-instagram"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-12 border-t" style="border-color:var(--border);background:var(--bg-secondary)">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
+      <div><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center text-white font-bold shadow-sm">S</div><span class="font-bold text-lg" style="color:var(--text-primary)">SkattPro</span></div><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">Alt du trenger for å drive bedrift. Regnskap som holder deg i forkanten.</p></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Produkt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="index.html" class="hover:text-primary-500">Hjem</a></li><li><a href="pricing.html" class="hover:text-primary-500">Priser</a></li><li><a href="faq.html" class="hover:text-primary-500">FAQ</a></li></ul></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Selskap</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="about.html" class="hover:text-primary-500">Om oss</a></li><li><a href="contact.html" class="hover:text-primary-500">Kontakt</a></li><li><a href="privacy.html" class="hover:text-primary-500">Personvern</a></li><li><a href="terms.html" class="hover:text-primary-500">Vilkår</a></li></ul></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Kontakt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="mailto:post@skattpro.no" class="hover:text-primary-500">post@skattpro.no</a></li><li>Oslo, Norge</li></ul></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t" style="border-color:var(--border)">
+      <p class="text-xs" style="color:var(--text-muted)">© 2026 SkattPro. Alle rettigheter reservert.</p>
+      <p class="text-xs" style="color:var(--text-muted)">Betalt SSL · GDPR-kompatibel</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      const body = document.body;
+      const header = document.getElementById("site-header");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileToggle = document.getElementById("mobile-toggle");
+      const mobileClose = document.getElementById("mobile-close");
+      const stickyCta = document.getElementById("sticky-cta");
+      const backToTop = document.getElementById("back-to-top");
+      const navLinks = document.querySelectorAll(".nav-link");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+      const setTheme = function(theme) { document.documentElement.setAttribute("data-theme", theme); try { localStorage.setItem("skattpro-theme", theme); } catch (e) {} };
+      document.getElementById("theme-toggle").addEventListener("click", function() { const current = document.documentElement.getAttribute("data-theme"); setTheme(current === "dark" ? "light" : "dark"); });
+      try { const saved = localStorage.getItem("skattpro-theme"); if (saved) setTheme(saved); else if (window.matchMedia("(prefers-color-scheme: dark)").matches) setTheme("dark"); } catch (e) {}
+      if (mobileToggle && mobileClose && mobileMenu) {
+        function openMenu() { mobileMenu.classList.add("open"); mobileToggle.setAttribute("aria-expanded","true"); body.style.overflow="hidden"; }
+        function closeMenu() { mobileMenu.classList.remove("open"); mobileToggle.setAttribute("aria-expanded","false"); body.style.overflow=""; }
+        mobileToggle.addEventListener("click", openMenu);
+        mobileClose.addEventListener("click", closeMenu);
+        mobileLinks.forEach(function(link) { link.addEventListener("click", closeMenu); });
+        mobileMenu.addEventListener("click", function(e) { if (e.target === mobileMenu) closeMenu(); });
+        document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeMenu(); });
+      }
+      function updateScrollState() {
+        const scrollY = window.scrollY;
+        if (scrollY > 60) { header.style.background = "var(--bg-glass-strong)"; header.style.backdropFilter = "blur(22px)"; header.style.webkitBackdropFilter = "blur(22px)"; header.style.borderBottom = "1px solid var(--border)"; }
+        else { header.style.background = "transparent"; header.style.backdropFilter = "none"; header.style.webkitBackdropFilter = "none"; header.style.borderBottom = "1px solid transparent"; }
+        if (scrollY > 700) { stickyCta.classList.add("visible"); backToTop.classList.add("visible"); } else { stickyCta.classList.remove("visible"); backToTop.classList.remove("visible"); }
+        const sections = ["contact"];
+        for (let i = sections.length - 1; i >= 0; i--) { const el = document.getElementById(sections[i]); if (el && el.offsetTop - 120 <= scrollY) { navLinks.forEach(function(link) { link.classList.remove("active"); if (link.getAttribute("href") === "#" + sections[i]) link.classList.add("active"); }); break; } }
+      }
+      window.addEventListener("scroll", updateScrollState, { passive: true });
+      updateScrollState();
+      backToTop.addEventListener("click", function() { window.scrollTo({ top: 0, behavior: "smooth" }); });
+      const fadeEls = document.querySelectorAll(".fade-up");
+      const observer = new IntersectionObserver(function(entries) { entries.forEach(function(entry) { if (entry.isIntersecting) { entry.target.classList.add("visible"); observer.unobserve(entry.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      fadeEls.forEach(function(el) { observer.observe(el); });
+      var contactForm = document.getElementById("contact-form");
+      if (contactForm) {
+        contactForm.addEventListener("submit", function(e) {
+          e.preventDefault();
+          var name = document.getElementById("contact-name").value.trim();
+          var email = document.getElementById("contact-email").value.trim();
+          var msg = document.getElementById("contact-msg").value.trim();
+          if (!name || !email || !msg) { alert("Vennligst fyll ut alle feltene."); return; }
+          alert("Takk for din melding! Vi svarer innen 1 virkedag.");
+          contactForm.reset();
+        });
+      }
+    })();
+    </script>
+
+    <script>
+    (function() {
+      const state = { mode: "signin" };
+      const modal = document.getElementById("auth-modal");
+      const title = document.getElementById("auth-modal-title");
+      const error = document.getElementById("auth-error");
+      const form = document.getElementById("auth-form");
+      const emailInput = document.getElementById("auth-email");
+      const switchButton = document.getElementById("auth-switch-btn");
+      const switchText = document.getElementById("auth-switch-text");
+      const closeButton = document.getElementById("auth-modal-close");
+
+      function setMode(mode) {
+        state.mode = mode;
+        title.textContent = mode === "signin" ? "Logg inn" : "Opprett konto";
+        switchText.textContent = mode === "signin" ? "Har du ikke konto?" : "Har du allerede konto?";
+        switchButton.textContent = mode === "signin" ? "Opprett konto" : "Logg inn";
+      }
+
+      function openModal(mode = "signin") {
+        setMode(mode);
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        setTimeout(() => emailInput.focus(), 50);
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (error) error.classList.add("hidden");
+        form.reset();
+      }
+
+      window.addEventListener("click", function(e) {
+        if (e.target.closest("[data-auth]")) openModal(e.target.closest("[data-auth]").getAttribute("data-auth") === "signup" ? "signup" : "signin");
+        if (e.target.id === "open-auth-signin") openModal("signin");
+      });
+
+      closeButton.addEventListener("click", closeModal);
+      modal.querySelector(".auth-modal-backdrop").addEventListener("click", closeModal);
+      switchButton.addEventListener("click", function() { setMode(state.mode === "signin" ? "signup" : "signin"); });
+      document.addEventListener("keydown", function(e) { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+      form.addEventListener("submit", function(e) {
+        e.preventDefault();
+        error.classList.add("hidden");
+        const email = emailInput.value.trim();
+        const password = document.getElementById("auth-password").value.trim();
+        if (!email || !password) { error.classList.remove("hidden"); return; }
+        alert(state.mode === "signin" ? "Innlogging til SkattPro er klar i produsjon." : "Konto opprettet. Velkommen til SkattPro.");
+        closeModal();
+      });
+
+      document.getElementById("google-signin").addEventListener("click", function() {
+        alert("Google-innlogging er klar i produsjon. Legg inn Google Client ID for å aktivere.");
+      });
+    })();
+    </script>
+  </body>
+</html>

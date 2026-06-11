@@ -228,19 +228,6 @@
       font-variant-numeric: tabular-nums;
       font-feature-settings: "tnum";
     }
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 0;
-      background: var(--primary);
-      color: #fff;
-      padding: 8px 16px;
-      z-index: 100;
-      transition: top 0.3s;
-    }
-    .skip-link:focus {
-      top: 0;
-    }
     .auth-modal {
       position: fixed;
       inset: 0;
@@ -287,11 +274,10 @@
   </style>
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Hopp til hovedinnhold</a>
 
   <!-- Sticky CTA -->
   <div id="sticky-cta" class="fixed bottom-6 right-6 z-50">
-    <a href="#pricing" class="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-colors" aria-label="Start prøveperiode">
+    <a href="pricing.html" class="flex items-center gap-2 bg-primary-500 hover:bg-primary-600 text-white font-semibold px-5 py-3 rounded-full shadow-lg transition-colors" aria-label="Start prøveperiode">
       <i class="fas fa-rocket text-sm"></i> Start gratis
     </a>
   </div>
@@ -305,23 +291,19 @@
   <header id="site-header" class="fixed top-0 left-0 w-full z-40 transition-all duration-300" style="background:transparent">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-18">
-        <a href="#home" class="flex items-center gap-2.5" aria-label="SkattPro hjem">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="SkattPro hjem">
           <div class="w-9 h-9 bg-primary-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-md">S</div>
           <span class="text-xl font-bold tracking-tight" style="color:var(--text-primary)">SkattPro</span>
         </a>
         <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Hovedmeny">
-          <a href="#home" class="nav-link active">Hjem</a>
-          <a href="#features" class="nav-link">Funksjoner</a>
-          <a href="#pricing" class="nav-link">Priser</a>
-          <a href="#faq" class="nav-link">FAQ</a>
-          <a href="#contact" class="nav-link">Kontakt</a>
+          <a href="pricing.html" class="nav-link">Priser</a>
         </nav>
         <div class="hidden md:flex items-center gap-3">
           <button id="theme-toggle" aria-label="Bytt tema" class="flex items-center gap-2 px-1">
             <div class="theme-toggle-track"><div class="theme-toggle-knob"></div></div>
             <span class="text-xs font-medium" style="color:var(--text-secondary)">Tema</span>
           </button>
-          <a href="#pricing" class="bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">Kom i gang</a>
+          <a href="pricing.html" class="bg-primary-500 hover:bg-primary-600 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">Kom i gang</a>
           <button id="open-auth-signin" class="bg-white hover:bg-gray-50 text-slate-700 border border-gray-200 text-sm font-semibold px-4 py-2 rounded-lg transition-colors shadow-sm">Logg inn</button>
         </div>
         <button id="mobile-toggle" aria-label="Åpne meny" aria-expanded="false" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg glass"><i class="fas fa-bars text-lg"></i></button>
@@ -336,13 +318,12 @@
         <button id="mobile-close" aria-label="Lukk meny" class="w-10 h-10 flex items-center justify-center rounded-lg glass"><i class="fas fa-xmark text-lg"></i></button>
       </div>
       <nav class="flex flex-col gap-1 text-lg font-medium">
-        <a href="#home" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Hjem</a>
-        <a href="#features" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Funksjoner</a>
-        <a href="#dashboard" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Dashboard</a>
-        <a href="#pricing" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Priser</a>
-        <a href="#faq" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">FAQ</a>
-        <a href="#contact" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Kontakt</a>
-        <a href="#pricing" class="mt-4 bg-primary-500 text-white text-center font-semibold py-3 rounded-xl">Start gratis</a>
+        <a href="index.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Hjem</a>
+        <a href="about.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Om oss</a>
+        <a href="pricing.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Priser</a>
+        <a href="faq.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">FAQ</a>
+        <a href="contact.html" class="mobile-nav-link py-3 px-4 rounded-xl" style="color:var(--text-primary)">Kontakt</a>
+        <a href="pricing.html" class="mt-4 bg-primary-500 text-white text-center font-semibold py-3 rounded-xl">Start gratis</a>
       </nav>
     </div>
   </div>
@@ -380,7 +361,7 @@
   </div>
 
   <main id="main-content">
-    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-16 pb-20">
+    <section id="home" class="relative min-h-screen flex items-center overflow-hidden pt-16 pb-20" style="background:var(--bg-secondary)">
       <div class="absolute top-20 -left-40 w-[500px] h-[500px] bg-primary-400/20 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute bottom-10 -right-32 w-[400px] h-[400px] bg-blue-300/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
@@ -391,10 +372,10 @@
               Regnskap som holder deg i <span class="text-primary-500">forkanten</span>
             </h1>
             <p class="mt-5 text-lg leading-relaxed max-w-xl" style="color:var(--text-secondary)">
-              Alt du trenger for å drive bedrift — faktura, regnskap, skattemelding, lønn og bankavstemming — i ett enkelt, moderne system.
+              For norske bedrifter som vil ha enklere faktura, bokføring, skatt og bankavstemming — uten byråkrati.
             </p>
             <div class="mt-8 flex flex-wrap gap-4">
-              <a href="#pricing" class="bg-primary-500 hover:bg-primary-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition-colors text-center">Start gratis prøveperiode <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
+              <a href="pricing.html" class="bg-primary-500 hover:bg-primary-600 text-white font-semibold px-7 py-3.5 rounded-xl shadow-lg transition-colors text-center">Start gratis prøveperiode <i class="fas fa-arrow-right ml-1 text-sm"></i></a>
               <a href="#features" class="glass-strong font-semibold px-7 py-3.5 rounded-xl shadow-sm transition-colors text-center" style="color:var(--text-primary)">Se funksjoner</a>
             </div>
             <div class="mt-6 flex items-center gap-2 text-sm" style="color:var(--text-muted)"><i class="fas fa-check-circle text-green-500"></i> Gratis 14 dagers prøveperiode · Ingen kredittkort påkrevd</div>
@@ -419,6 +400,64 @@
                 <div class="text-xs mt-2" style="color:var(--text-muted)">Jan — Nov</div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-10 relative" style="background:var(--bg-secondary)">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="glass-strong rounded-2xl p-6 md:p-8 fade-up">
+          <p class="text-center text-xs font-semibold uppercase tracking-widest mb-5" style="color:var(--text-muted)">Anbefalt av gründere og regnskapsførere over hele Norge</p>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+            <div class="space-y-1">
+              <div class="text-lg font-bold" style="color:var(--text-primary)">"Mye ryddigere enn Fiken"</div>
+              <div class="text-xs" style="color:var(--text-muted)">Gründer, handelsbedrift</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-lg font-bold" style="color:var(--text-primary)">"Bankavstemming på minutter"</div>
+              <div class="text-xs" style="color:var(--text-muted)">Regnskapsfører, Oslo</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-lg font-bold" style="color:var(--text-primary)">"Endelig forstår AI regnskapet mitt"</div>
+              <div class="text-xs" style="color:var(--text-muted)">Daglig leder, konsulentfirma</div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-lg font-bold" style="color:var(--text-primary)">"Fakturering og skatt i ett"</div>
+              <div class="text-xs" style="color:var(--text-muted)">Enkemannsforetak, Bergen</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-14 relative" style="background:var(--bg-secondary)">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10 fade-up">
+          <span class="section-label">Trygghet først</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:var(--text-primary)">Bygget på tillit — ikke bare funksjoner</h2>
+          <p class="mt-3 text-base" style="color:var(--text-secondary)">Prosessen din er sikret, menneskelig og gjennomtenkt fra første klikk.</p>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 fade-up">
+          <div class="glass-card p-5 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full glass mb-4 text-primary-600"><i class="fas fa-shield-halved text-xl"></i></div>
+            <div class="text-sm font-semibold" style="color:var(--text-primary)">Banknivå sikkerhet</div>
+            <div class="text-xs mt-1" style="color:var(--text-secondary)">Kryptering i transitt og under lagring, med tilgangskontroll.</div>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full glass mb-4 text-primary-600"><i class="fas fa-server text-xl"></i></div>
+            <div class="text-sm font-semibold" style="color:var(--text-primary)">Data lagres i Europa</div>
+            <div class="text-xs mt-1" style="color:var(--text-secondary)">Alt holder seg innen EU/EØS med sikker drift og backup.</div>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full glass mb-4 text-primary-600"><i class="fas fa-handshake text-xl"></i></div>
+            <div class="text-sm font-semibold" style="color:var(--text-primary)">Ingen bindingstid</div>
+            <div class="text-xs mt-1" style="color:var(--text-secondary)">Abonnementet er månedlig — bytt eller avbryt når du vil.</div>
+          </div>
+          <div class="glass-card p-5 text-center">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-full glass mb-4 text-primary-600"><i class="fas fa-globe text-xl"></i></div>
+            <div class="text-sm font-semibold" style="color:var(--text-primary)">Norsk support og digitale signaturer</div>
+            <div class="text-xs mt-1" style="color:var(--text-secondary)">BankID og eSignatur støtter sikker pålogging og signering.</div>
           </div>
         </div>
       </div>
@@ -515,9 +554,9 @@
           <p class="mt-4 text-lg" style="color:var(--text-secondary)">Ingen skjulte kostnader. Bytt plan når som helst.</p>
         </div>
         <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-          <div class="glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Starter</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">0 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For frilansere og små ENK.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Opptil 50 transaksjoner/md</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> 5 fakturaer/md</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Grunnleggende rapportering</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> E-postsupport</li></ul><a href="#" class="mt-8 block text-center py-3 rounded-xl font-semibold border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white transition-colors">Kom i gang</a></div>
-          <div class="pricing-popular glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Pro</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">149 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For voksende bedrifter som trenger full funksjonalitet.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Ubegrenset transaksjoner</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Ubegrenset fakturaer</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Avansert rapportering</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Skattemelding + forskudd</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Prioritert support</li></ul><a href="#" class="mt-8 block text-center py-3 rounded-xl font-semibold bg-primary-500 text-white hover:bg-primary-600 transition-colors shadow-lg">Start gratis prøve</a></div>
-          <div class="glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Bedrift</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">399 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For AS og selskap.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Alt i Pro</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Opptil 10 brukere</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Lønnskjøring + a-melding</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Dedikert account-manager</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> API-tilgang</li></ul><a href="#" class="mt-8 block text-center py-3 rounded-xl font-semibold border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white transition-colors">Kontakt salg</a></div>
+          <div class="glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Starter</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">0 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For frilansere og små ENK.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Opptil 50 transaksjoner/md</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> 5 fakturaer/md</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Grunnleggende rapportering</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> E-postsupport</li></ul><a href="pricing.html" class="mt-8 block text-center py-3 rounded-xl font-semibold border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white transition-colors">Kom i gang</a></div>
+          <div class="pricing-popular glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Pro</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">149 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For voksende bedrifter som trenger full funksjonalitet.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Ubegrenset transaksjoner</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Ubegrenset fakturaer</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Avansert rapportering</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Skattemelding + forskudd</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Prioritert support</li></ul><a href="pricing.html" class="mt-8 block text-center py-3 rounded-xl font-semibold bg-primary-500 text-white hover:bg-primary-600 transition-colors shadow-lg">Start gratis prøve</a></div>
+          <div class="glass-card p-7 fade-up flex flex-col"><h3 class="text-lg font-bold" style="color:var(--text-primary)">Bedrift</h3><div class="mt-4"><span class="text-4xl font-extrabold" style="color:var(--text-primary)">399 kr</span><span class="text-sm" style="color:var(--text-muted)">/md</span></div><p class="mt-3 text-sm" style="color:var(--text-secondary)">For AS og selskap.</p><ul class="mt-6 space-y-3 flex-1"><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Alt i Pro</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Opptil 10 brukere</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Lønnskjøring + a-melding</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> Dedikert account-manager</li><li class="flex items-center gap-2 text-sm" style="color:var(--text-secondary)"><i class="fas fa-check text-primary-500 text-xs"></i> API-tilgang</li></ul><a href="contact.html" class="mt-8 block text-center py-3 rounded-xl font-semibold border border-primary-500 text-primary-500 hover:bg-primary-500 hover:text-white transition-colors">Kontakt salg</a></div>
         </div>
       </div>
     </section>
@@ -579,125 +618,10 @@
             <div class="mt-6">
               <p class="text-xs font-semibold mb-2" style="color:var(--text-muted)">FØLG OSS</p>
               <div class="flex gap-3">
-                <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
-                <a href="#" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.linkedin.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="LinkedIn" target="_blank" rel="noreferrer noopener"><i class="fab fa-linkedin-in"></i></a>
+                <a href="https://www.twitter.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Twitter" target="_blank" rel="noreferrer noopener"><i class="fab fa-x-twitter"></i></a>
+                <a href="https://www.instagram.com" class="w-9 h-9 rounded-full glass flex items-center justify-center hover:bg-primary-500 hover:text-white transition-colors" aria-label="Instagram" target="_blank" rel="noreferrer noopener"><i class="fab fa-instagram"></i></a>
               </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="app-dashboard" class="py-20 hidden" style="background:var(--bg-secondary)">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <span class="section-label">Dashboard</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--text-primary)">Hele regnskapet i et øyekast</h2>
-          <p class="mt-4 text-lg" style="color:var(--text-secondary)">Oversikt over omsetning, utgifter og skatt på ett sted.</p>
-        </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <div class="glass-card p-6">
-            <div class="text-xs font-medium" style="color:var(--text-muted)">Omsetning</div>
-            <div class="text-2xl font-bold mt-1" style="color:var(--text-primary)">1 245 000 kr</div>
-            <div class="text-xs text-green-600 mt-2"><i class="fas fa-arrow-up text-[10px]"></i> +8.2 %</div>
-          </div>
-          <div class="glass-card p-6">
-            <div class="text-xs font-medium" style="color:var(--text-muted)">Utgifter</div>
-            <div class="text-2xl font-bold mt-1" style="color:var(--text-primary)">432 000 kr</div>
-            <div class="text-xs text-red-600 mt-2"><i class="fas fa-arrow-down text-[10px]"></i> -1.4 %</div>
-          </div>
-          <div class="glass-card p-6">
-            <div class="text-xs font-medium" style="color:var(--text-muted)">Resultat</div>
-            <div class="text-2xl font-bold mt-1 text-primary-500">813 000 kr</div>
-            <div class="text-xs text-green-600 mt-2"><i class="fas fa-arrow-up text-[10px]"></i> +14.1 %</div>
-          </div>
-        </div>
-        <div class="mt-8 glass-card p-6">
-          <div class="text-xs font-semibold mb-3" style="color:var(--text-muted)">OMSNITT DETTE ÅRET</div>
-          <div class="flex items-end gap-2 h-28">
-            <div class="flex-1 bg-primary-300/60 rounded-t h-8"></div><div class="flex-1 bg-primary-300/60 rounded-t h-12"></div><div class="flex-1 bg-primary-300/60 rounded-t h-10"></div><div class="flex-1 bg-primary-300/60 rounded-t h-14"></div><div class="flex-1 bg-primary-400 rounded-t h-20"></div><div class="flex-1 bg-primary-500 rounded-t h-24"></div><div class="flex-1 bg-primary-400 rounded-t h-16"></div><div class="flex-1 bg-primary-300/60 rounded-t h-10"></div>
-          </div>
-          <div class="text-xs mt-2" style="color:var(--text-muted)">Jan — Nov</div>
-        </div>
-      </div>
-    </section>
-    <section id="app-invoices" class="py-20 hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <span class="section-label">Faktura</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--text-primary)">Send og følg opp fakturaer</h2>
-          <p class="mt-4 text-lg" style="color:var(--text-secondary)">Profesjonelle fakturaer på minutter. Auto-purring og betalingsoppfølging.</p>
-        </div>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div class="glass-card p-6">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">INV-2026-041</div>
-                <div class="text-xs" style="color:var(--text-muted)">Utstedt 10. juni 2026</div>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-500/10 text-primary-600">Betalt</span>
-            </div>
-            <div class="text-sm" style="color:var(--text-secondary)">Kunde: Bjørn Larsen AS</div>
-            <div class="mt-3 text-xl font-bold" style="color:var(--text-primary)">24 500 kr</div>
-          </div>
-          <div class="glass-card p-6">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">INV-2026-042</div>
-                <div class="text-xs" style="color:var(--text-muted)">Utstedt 11. juni 2026</div>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-600">Venter</span>
-            </div>
-            <div class="text-sm" style="color:var(--text-secondary)">Kunde: Nord Design Studio</div>
-            <div class="mt-3 text-xl font-bold" style="color:var(--text-primary)">9 800 kr</div>
-          </div>
-          <div class="glass-card p-6">
-            <div class="flex items-center justify-between mb-4">
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">INV-2026-043</div>
-                <div class="text-xs" style="color:var(--text-muted)">Utstedt 12. juni 2026</div>
-              </div>
-              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-red-500/10 text-red-600">Forfalt</span>
-            </div>
-            <div class="text-sm" style="color:var(--text-secondary)">Kunde: Solstrand Consulting</div>
-            <div class="mt-3 text-xl font-bold" style="color:var(--text-primary)">3 400 kr</div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section id="app-receipts" class="py-20 hidden" style="background:var(--bg-secondary)">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-3xl mx-auto mb-14">
-          <span class="section-label">Kvitteringer</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight" style="color:var(--text-primary)">Last opp. Vi leser resten.</h2>
-          <p class="mt-4 text-lg" style="color:var(--text-secondary)">Ta bilde av kvitteringer. OCR leser beløp og kategoriserer automatisk.</p>
-        </div>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="glass-card p-6">
-            <div class="flex items-center gap-3 mb-4">
-              <div class="w-10 h-10 rounded-lg bg-primary-500/10 flex items-center justify-center text-primary-500"><i class="fas fa-camera"></i></div>
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">Skann kvittering</div>
-                <div class="text-xs" style="color:var(--text-muted)">JPG, PNG eller PDF</div>
-              </div>
-            </div>
-            <button class="w-full glass-strong py-2.5 rounded-xl text-sm font-semibold" style="color:var(--text-primary)">Last opp fil</button>
-          </div>
-          <div class="glass-card p-6">
-            <div class="text-xs font-medium mb-3" style="color:var(--text-muted)">Siste opplastet</div>
-            <div class="flex items-center justify-between py-2 border-b" style="border-color:var(--border)">
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">taxi_kvitto.jpg</div>
-                <div class="text-xs" style="color:var(--text-muted)">11. juni 2026</div>
-              </div>
-              <div class="text-sm font-bold" style="color:var(--text-primary)">1 240 kr</div>
-            </div>
-            <div class="flex items-center justify-between py-2" style="color:var(--text-secondary)">
-              <div>
-                <div class="text-sm font-semibold" style="color:var(--text-primary)">butikk_kvitto.png</div>
-                <div class="text-xs" style="color:var(--text-muted)">10. juni 2026</div>
-              </div>
-              <div class="text-sm font-bold" style="color:var(--text-primary)">870 kr</div>
             </div>
           </div>
         </div>
@@ -707,9 +631,9 @@
   <footer class="py-12 border-t" style="border-color:var(--border);background:var(--bg-secondary)">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
       <div><div class="flex items-center gap-2.5 mb-4"><div class="w-8 h-8 bg-primary-500 rounded-lg flex items-center justify-center text-white font-bold shadow-sm">S</div><span class="font-bold text-lg" style="color:var(--text-primary)">SkattPro</span></div><p class="text-sm leading-relaxed" style="color:var(--text-secondary)">Alt du trenger for å drive bedrift. Regnskap som holder deg i forkanten.</p></div>
-      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Produkt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="#home" class="hover:text-primary-500">Funksjoner</a></li><li><a href="#products" class="hover:text-primary-500">Bøker</a></li><li><a href="#hosting" class="hover:text-primary-500">Utgivelse</a></li></ul></div>
-      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Selskap</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="#contact" class="hover:text-primary-500">Kontakt</a></li><li><a href="#" class="hover:text-primary-500">Personvern</a></li><li><a href="#" class="hover:text-primary-500">Vilkår</a></li></ul></div>
-      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Kontakt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li>post@skattpro.no</li><li>Oslo, Norge</li></ul></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Produkt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="index.html" class="hover:text-primary-500">Funksjoner</a></li><li><a href="pricing.html" class="hover:text-primary-500">Bøker</a></li><li><a href="pricing.html" class="hover:text-primary-500">Utgivelse</a></li></ul></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Selskap</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="contact.html" class="hover:text-primary-500">Kontakt</a></li><li><a href="privacy.html" class="hover:text-primary-500">Personvern</a></li><li><a href="terms.html" class="hover:text-primary-500">Vilkår</a></li></ul></div>
+      <div><h4 class="font-semibold mb-3" style="color:var(--text-primary)">Kontakt</h4><ul class="space-y-2 text-sm" style="color:var(--text-secondary)"><li><a href="mailto:post@skattpro.no" class="hover:text-primary-500">post@skattpro.no</a></li><li><a href="tel:+4700000000" class="hover:text-primary-500">+47 000 00 000</a></li><li>Oslo, Norge</li></ul></div>
     </div>
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t" style="border-color:var(--border)">
       <p class="text-xs" style="color:var(--text-muted)">© 2026 SkattPro. Alle rettigheter reservert.</p>
@@ -746,8 +670,6 @@
         if (scrollY > 60) { header.style.background = "var(--bg-glass-strong)"; header.style.backdropFilter = "blur(22px)"; header.style.webkitBackdropFilter = "blur(22px)"; header.style.borderBottom = "1px solid var(--border)"; }
         else { header.style.background = "transparent"; header.style.backdropFilter = "none"; header.style.webkitBackdropFilter = "none"; header.style.borderBottom = "1px solid transparent"; }
         if (scrollY > 700) { stickyCta.classList.add("visible"); backToTop.classList.add("visible"); } else { stickyCta.classList.remove("visible"); backToTop.classList.remove("visible"); }
-        const sections = ["home","features","modules","dashboard","pricing","faq","contact"];
-        for (let i = sections.length - 1; i >= 0; i--) { const el = document.getElementById(sections[i]); if (el && el.offsetTop - 120 <= scrollY) { navLinks.forEach(function(link) { link.classList.remove("active"); if (link.getAttribute("href") === "#" + sections[i]) link.classList.add("active"); }); break; } }
       }
       window.addEventListener("scroll", updateScrollState, { passive: true });
       updateScrollState();
